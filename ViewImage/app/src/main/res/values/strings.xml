@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">ViewImage</string>
+    <string name="previous_button_text">Previous</string>
+    <string name="next_button_text">Next</string>
+    <string name="load_from_gallery_button_text">Load</string>
+    <string name="gallery_image_description">Displayed image from gallery or defaults</string>
+</resources>
+  

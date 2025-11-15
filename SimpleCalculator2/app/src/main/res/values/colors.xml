@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base App Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- App Theme Colors -->
+    <color name="colorPrimary">#1F1F1F</color>
+    <color name="colorPrimaryDark">#0A0A0A</color>
+    <color name="colorAccent">#FFA000</color>
+
+    <!-- Calculator Specific Colors -->
+    <color name="calculator_background">#1C1C1C</color>
+    <color name="display_background">#333333</color>
+    <color name="display_text_color">#FFFFFF</color>
+
+    <!-- Button Colors -->
+    <color name="button_number_background">#4F4F4F</color>
+    <color name="button_operator_background">#FFA000</color>
+    <color name="button_action_background">#757575</color>
+    <color name="button_text_color">#FFFFFF</color>
+    <color name="button_background">#5F6368</color>
+    <color name="operator_button_background">#8AB4F8</color>
+    <color name="operator_button_text_color">#202124</color>
+    <color name="action_button_background">#4A4C50</color>
+    <color name="action_button_text_color">#FFFFFF</color>
+    <color name="button_stroke">#4A4C50</color>
+    <color name="number_button_bg">#F44336</color>
+    <color name="number_button_text">#FFFFFF</color>
+</resources>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="@color/calculator_background"
+    tools:context=".MainActivity">
+
+    <!-- Light/Dark switch -->
+    <Switch
+        android:id="@+id/theme_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        tools:ignore="UseSwitchCompatOrMaterial3,UseSwitchCompatOrMaterialXml" />
+
+    <!-- Result Display -->
+    <TextView
+        android:id="@+id/textViewExpression"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="24dp"
+        android:textColor="@color/display_text_color"
+        android:textSize="36sp"
+        tools:text="2+2" />
+
+    <TextView
+        android:id="@+id/textViewResult"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:gravity="end"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp"
+        android:text="0"
+        android:textColor="@color/display_text_color"
+        android:textSize="60sp" />
+
+    <!-- Button Grid using ConstraintLayout -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <!-- Row 1 -->
+        <Button
+            android:id="@+id/buttonClear"
+            style="@style/ActionButton"
+            android:text="C"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/buttonDelete"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonDelete"
+            style="@style/ActionButton"
+            android:text="Del"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/buttonClear"
+            app:layout_constraintEnd_toStartOf="@+id/buttonPercent"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonPercent"
+            style="@style/ActionButton"
+            android:text="%"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/buttonDelete"
+            app:layout_constraintEnd_toStartOf="@+id/buttonDivide"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonDivide"
+            style="@style/OperatorButton"
+            android:text="÷"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/buttonPercent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <!-- Row 2 -->
+        <Button
+            android:id="@+id/button7"
+            style="@style/NumberButton"
+            android:text="7"
+            app:layout_constraintTop_toBottomOf="@+id/buttonClear"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button8"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button8"
+            style="@style/NumberButton"
+            android:text="8"
+            app:layout_constraintTop_toBottomOf="@+id/buttonDelete"
+            app:layout_constraintStart_toEndOf="@+id/button7"
+            app:layout_constraintEnd_toStartOf="@+id/button9"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button9"
+            style="@style/NumberButton"
+            android:text="9"
+            app:layout_constraintTop_toBottomOf="@+id/buttonPercent"
+            app:layout_constraintStart_toEndOf="@+id/button8"
+            app:layout_constraintEnd_toStartOf="@+id/buttonMultiply"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonMultiply"
+            style="@style/OperatorButton"
+            android:text="×"
+            app:layout_constraintTop_toBottomOf="@+id/buttonDivide"
+            app:layout_constraintStart_toEndOf="@+id/button9"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <!-- Row 3 -->
+        <Button
+            android:id="@+id/button4"
+            style="@style/NumberButton"
+            android:text="4"
+            app:layout_constraintTop_toBottomOf="@+id/button7"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button5"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button5"
+            style="@style/NumberButton"
+            android:text="5"
+            app:layout_constraintTop_toBottomOf="@+id/button8"
+            app:layout_constraintStart_toEndOf="@+id/button4"
+            app:layout_constraintEnd_toStartOf="@+id/button6"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button6"
+            style="@style/NumberButton"
+            android:text="6"
+            app:layout_constraintTop_toBottomOf="@+id/button9"
+            app:layout_constraintStart_toEndOf="@+id/button5"
+            app:layout_constraintEnd_toStartOf="@+id/buttonSubtract"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonSubtract"
+            style="@style/OperatorButton"
+            android:text="-"
+            app:layout_constraintTop_toBottomOf="@+id/buttonMultiply"
+            app:layout_constraintStart_toEndOf="@+id/button6"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <!-- Row 4 -->
+        <Button
+            android:id="@+id/button1"
+            style="@style/NumberButton"
+            android:text="1"
+            app:layout_constraintTop_toBottomOf="@+id/button4"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button2"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button2"
+            style="@style/NumberButton"
+            android:text="2"
+            app:layout_constraintTop_toBottomOf="@+id/button5"
+            app:layout_constraintStart_toEndOf="@+id/button1"
+            app:layout_constraintEnd_toStartOf="@+id/button3"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button3"
+            style="@style/NumberButton"
+            android:text="3"
+            app:layout_constraintTop_toBottomOf="@+id/button6"
+            app:layout_constraintStart_toEndOf="@+id/button2"
+            app:layout_constraintEnd_toStartOf="@+id/buttonAdd"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonAdd"
+            style="@style/OperatorButton"
+            android:text="+"
+            app:layout_constraintTop_toBottomOf="@+id/buttonSubtract"
+            app:layout_constraintStart_toEndOf="@+id/button3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <!-- Row 5 -->
+        <Button
+            android:id="@+id/buttonDot"
+            style="@style/NumberButton"
+            android:text=","
+            app:layout_constraintTop_toBottomOf="@+id/button1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button0"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button0"
+            style="@style/NumberButton"
+            android:text="0"
+            app:layout_constraintTop_toBottomOf="@+id/button2"
+            app:layout_constraintStart_toEndOf="@+id/buttonDot"
+            app:layout_constraintEnd_toStartOf="@+id/button00"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/button00"
+            style="@style/NumberButton"
+            android:text="00"
+            app:layout_constraintTop_toBottomOf="@+id/button3"
+            app:layout_constraintStart_toEndOf="@+id/button0"
+            app:layout_constraintEnd_toStartOf="@+id/buttonEquals"
+            app:layout_constraintDimensionRatio="1:1" />
+
+        <Button
+            android:id="@+id/buttonEquals"
+            style="@style/EqualsButton"
+            android:text="="
+            app:layout_constraintTop_toBottomOf="@+id/buttonAdd"
+            app:layout_constraintStart_toEndOf="@+id/button00"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintDimensionRatio="1:1" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

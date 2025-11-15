@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Define the shape for the buttons -->
+    <style name="ShapeAppearance.SimpleCalculator.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item> <!-- Adjust corner radius  -->
+    </style>
+
+    <!-- Base style for all calculator buttons -->
+    <style name="CalculatorButton" parent="Widget.Material3.Button.UnelevatedButton">
+        <!-- 1. REMOVE this line. It conflicts with Material3 drawing. -->
+        <!-- <item name="android:background">@drawable/number_button_background</item> -->
+
+        <!-- 2. ADD this line to define the shape correctly. -->
+        <item name="shapeAppearance">@style/ShapeAppearance.SimpleCalculator.Button</item>
+
+        <!-- Keep your other attributes -->
+        <item name="android:textColor">@color/number_button_text</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_margin">4dp</item>
+    </style>
+
+
+    <!-- Style for number buttons -->
+    <style name="NumberButton" parent="CalculatorButton">
+        <item name="android:backgroundTint">@color/button_number_background</item>
+    </style>
+
+    <!-- Style for operator buttons (+, -, *, /) -->
+    <style name="OperatorButton" parent="CalculatorButton">
+        <item name="android:backgroundTint">@color/button_operator_background</item>
+    </style>
+
+    <!-- Style for action buttons (DEL, C) -->
+    <style name="ActionButton" parent="CalculatorButton">
+        <item name="android:backgroundTint">@color/button_action_background</item>
+    </style>
+
+    <!-- Style for the equals button -->
+    <style name="EqualsButton" parent="CalculatorButton">
+        <item name="android:backgroundTint">@color/button_action_background</item>
+    </style>
+
+</resources>
